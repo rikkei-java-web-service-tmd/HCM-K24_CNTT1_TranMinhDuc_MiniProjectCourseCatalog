@@ -1,0 +1,173 @@
+{
+  "info": {
+    "name": "CourseCatalog API",
+    "description": "Postman collection for Java Web Service Mini Project - CourseCatalog",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "courseId",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "GET all courses - paging and sorting",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/courses?page=0&size=5&sort=price,desc"
+      }
+    },
+    {
+      "name": "GET course by id",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/courses/{{courseId}}"
+      }
+    },
+    {
+      "name": "POST create course",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Lap trinh Spring Boot nang cao\",\n  \"description\": \"Xay dung REST API, bao mat, upload file\",\n  \"price\": 299.0\n}"
+        },
+        "url": "{{baseUrl}}/api/courses"
+      }
+    },
+    {
+      "name": "PUT update course",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Lap trinh Spring Boot nang cao\",\n  \"description\": \"Cap nhat REST API va upload file\",\n  \"price\": 349.0\n}"
+        },
+        "url": "{{baseUrl}}/api/courses/{{courseId}}"
+      }
+    },
+    {
+      "name": "PATCH update price",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"price\": 249.0\n}"
+        },
+        "url": "{{baseUrl}}/api/courses/{{courseId}}"
+      }
+    },
+    {
+      "name": "PATCH update name",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"React JS Mastery\"\n}"
+        },
+        "url": "{{baseUrl}}/api/courses/{{courseId}}"
+      }
+    },
+    {
+      "name": "DELETE course",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/courses/{{courseId}}"
+      }
+    },
+    {
+      "name": "UPLOAD course image",
+      "request": {
+        "method": "POST",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": ""
+            }
+          ]
+        },
+        "url": "{{baseUrl}}/api/courses/{{courseId}}/image"
+      }
+    },
+    {
+      "name": "DELETE course image",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/courses/{{courseId}}/image"
+      }
+    },
+    {
+      "name": "GET missing course - expected 404",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/courses/999999"
+      }
+    },
+    {
+      "name": "PATCH missing course - expected 404",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"price\": 199.0\n}"
+        },
+        "url": "{{baseUrl}}/api/courses/999999"
+      }
+    },
+    {
+      "name": "POST invalid course - expected 400",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"\",\n  \"description\": \"Invalid payload\",\n  \"price\": -1\n}"
+        },
+        "url": "{{baseUrl}}/api/courses"
+      }
+    }
+  ]
+}
